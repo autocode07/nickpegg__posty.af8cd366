@@ -151,6 +151,17 @@ class Site(object):
             )
 
     def page(self, slug):
+        for page in self.payload['pages']:
+            if slug == page.get('slug') or slug == slugify(page['title']):
+                return page
+        else:
+            raise PostyError(
+                'Unable to find post {}. Available posts: {}'.format(
+                    slug,
+                    [p.get('slug') or slugify(p['title'])
+                        for p in self.payload['title']]
+                )
+            )
         """
         Returns a page by its slug
 
@@ -163,17 +174,6 @@ class Site(object):
         :raises PostyError:
             if no page could be found
         """
-        for page in self.payload['pages']:
-            if slug == page.get('slug') or slug == slugify(page['title']):
-                return page
-        else:
-            raise PostyError(
-                'Unable to find post {}. Available posts: {}'.format(
-                    slug,
-                    [p.get('slug') or slugify(p['title'])
-                        for p in self.payload['title']]
-                )
-            )
 
     def to_json(self):
         payload = copy.deepcopy(self.payload)
