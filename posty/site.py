@@ -73,44 +73,6 @@ class Site(object):
             pages.append(page)
         self.payload['pages'] = sorted(pages, key=lambda x: x['title'].lower())
 
-    def _load_posts(self):
-        posts = []
-        tags = []
-
-        # Load each post
-        post_dir = os.path.join(self.site_path, 'posts')
-        for filename in os.listdir(post_dir):
-            contents = open(os.path.join(post_dir, filename)).read()
-            parts = contents.split("---\n")
-
-            post = yaml.load(parts[0])
-            post.setdefault('tags', [])
-            post.setdefault('slug', slugify(post['title']))
-
-            if len(parts[1:]) == 1:
-                post['blurb'] = parts[1]
-                post['body'] = parts[1]
-            elif len(parts[1:]) == 2:
-                post['blurb'] = parts[1]
-                post['body'] = "\n".join(parts[1:])
-            else:
-                raise MalformedInput(
-                    "Got too many YAML documents in {}".format(filename)
-                )
-
-            post['blurb'] = post['blurb'].strip()
-            post['body'] = post['body'].strip()
-
-            for tag in post['tags']:
-                tags.append(tag)
-
-            posts.append(post)
-        self.payload['posts'] = sorted(posts, key=lambda x: x['date'],
-                                       reverse=True)
-
-        # uniquify tags and sort by frequency (descending)
-        self.payload['tags'] = [t for t, c in Counter(tags).most_common()]
-
     def render(self, output_path='build'):
         """
         Renders the site as JSON and HTML
