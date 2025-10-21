@@ -96,18 +96,6 @@ class Posty1Importer(Importer):
         src_dir = os.path.join(self.src_path, src)
         dst_dir = os.path.join(self.site.site_path, dst)
 
-        for _file in os.listdir(src_dir):
-            src_path = os.path.join(src_dir, _file)
-            dst_path = os.path.join(dst_dir, _file)
-            print("Copying {} to {}".format(src_path, dst_path))
-            if os.path.isfile(src_path):
-                shutil.copy(src_path, dst_path)
-            elif os.path.isdir(src_path):
-                shutil.copytree(src_path, dst_path)
-            else:
-                print(("  Looks like {} isn't a file nor dir, "
-                       "not copying.").format(src_path))
-
     def _convert_page(self, old_page):
         """
         Converts an old Posty 1.x page into a new-style one. Notably just
