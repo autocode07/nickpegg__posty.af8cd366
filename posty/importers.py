@@ -94,7 +94,6 @@ class Posty1Importer(Importer):
             Relative path to copy files to in the destination Posty 2 site
         """
         src_dir = os.path.join(self.src_path, src)
-        dst_dir = os.path.join(self.site.site_path, dst)
 
         for _file in os.listdir(src_dir):
             src_path = os.path.join(src_dir, _file)
