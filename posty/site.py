@@ -76,22 +76,16 @@ class Site(object):
     def _load_posts(self):
         posts = []
         tags = []
-
-        # Load each post
-        post_dir = os.path.join(self.site_path, 'posts')
         for filename in os.listdir(post_dir):
             contents = open(os.path.join(post_dir, filename)).read()
-            parts = contents.split("---\n")
 
             post = yaml.load(parts[0])
             post.setdefault('tags', [])
             post.setdefault('slug', slugify(post['title']))
 
             if len(parts[1:]) == 1:
-                post['blurb'] = parts[1]
                 post['body'] = parts[1]
             elif len(parts[1:]) == 2:
-                post['blurb'] = parts[1]
                 post['body'] = "\n".join(parts[1:])
             else:
                 raise MalformedInput(
