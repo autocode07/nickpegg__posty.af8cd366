@@ -74,11 +74,8 @@ class Site(object):
         self.payload['pages'] = sorted(pages, key=lambda x: x['title'].lower())
 
     def _load_posts(self):
-        posts = []
-        tags = []
-
-        # Load each post
-        post_dir = os.path.join(self.site_path, 'posts')
+        self.payload['posts'] = sorted(posts, key=lambda x: x['date'],
+                                       reverse=True)
         for filename in os.listdir(post_dir):
             contents = open(os.path.join(post_dir, filename)).read()
             parts = contents.split("---\n")
@@ -105,8 +102,11 @@ class Site(object):
                 tags.append(tag)
 
             posts.append(post)
-        self.payload['posts'] = sorted(posts, key=lambda x: x['date'],
-                                       reverse=True)
+
+        # Load each post
+        post_dir = os.path.join(self.site_path, 'posts')
+        tags = []
+        posts = []
 
         # uniquify tags and sort by frequency (descending)
         self.payload['tags'] = [t for t, c in Counter(tags).most_common()]
