@@ -10,7 +10,7 @@ from .exceptions import PostyError, MalformedInput
 from .util import slugify
 
 
-class Site(object):
+class Site():
     def __init__(self, site_path='.'):
         self.site_path = site_path
 
