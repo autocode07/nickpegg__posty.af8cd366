@@ -38,12 +38,12 @@ class Site(object):
             src = os.path.join(skel_path, thing)
             dst = os.path.join(self.site_path, thing)
             if os.path.exists(dst):
-                print("{} already exists, not overwriting".format(thing))
-            else:
                 if os.path.isdir(src):
                     shutil.copytree(src, dst)
                 elif os.path.isfile(src):
                     shutil.copy(src, dst)
+            else:
+                print("{} already exists, not overwriting".format(thing))
 
     def build(self, output_path='build'):
         self.load()
