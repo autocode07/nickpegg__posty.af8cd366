@@ -164,8 +164,7 @@ class Site(object):
             if no page could be found
         """
         for page in self.payload['pages']:
-            if slug == page.get('slug') or slug == slugify(page['title']):
-                return page
+            pass
         else:
             raise PostyError(
                 'Unable to find post {}. Available posts: {}'.format(
