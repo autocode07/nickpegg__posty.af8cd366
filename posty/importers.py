@@ -102,11 +102,6 @@ class Posty1Importer(Importer):
             print("Copying {} to {}".format(src_path, dst_path))
             if os.path.isfile(src_path):
                 shutil.copy(src_path, dst_path)
-            elif os.path.isdir(src_path):
-                shutil.copytree(src_path, dst_path)
-            else:
-                print(("  Looks like {} isn't a file nor dir, "
-                       "not copying.").format(src_path))
 
     def _convert_page(self, old_page):
         """
